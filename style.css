@@ -1,0 +1,155 @@
+body {
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ffe5ec, #ffc2d1);
+    color: #5a2a2a;
+}
+
+/* Game Area */
+#gameArea {
+    position: relative;
+    width: 900px;
+    height: 450px;
+    margin: 30px auto;
+    border-radius: 20px;
+    background: #fff0f5;
+    border: 2px solid #f8c8dc;
+    overflow: hidden;
+}
+
+/* /* YES HEART */
+#yesTarget {
+    position: absolute;
+    right: 80px;
+    top: 60px;
+    width: 150px;
+    height: 150px;
+    background: #ff8fab;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px;
+}
+
+#yesTarget::before,
+#yesTarget::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: #ff8fab;
+    border-radius: 50%;
+}
+
+#yesTarget::before {
+    top: -75px;
+    left: 0;
+}
+
+#yesTarget::after {
+    left: 75px;
+    top: 0;
+}
+
+#yesTarget span {
+    transform: rotate(45deg);
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    z-index: 2;
+}
+
+/* NO button */
+#noTarget {
+    position: absolute;
+    right: 80px;
+    bottom: 60px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #b5838d, #6d6875);
+    color: white;
+    font-weight: bold;
+    font-size: 24px;
+    padding: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Arrow */
+#arrow {
+    position: absolute;
+    left: 30px;
+    top: 220px;
+    transform-origin: left center;
+}
+
+.shaft {
+    width: 90px;
+    height: 6px;
+    background: #cdb4db;
+}
+
+.head {
+    position: absolute;
+    right: -16px;
+    top: -9px;
+    width: 0;
+    height: 0;
+    border-left: 20px solid #555;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+}
+
+#info {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+/* End screen */
+#endScreen {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 228, 236, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 64px;
+    color: #7a3e3e;
+
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+#endScreen.show {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: all;
+}
+
+/* Effects */
+.sparkle, .gloom {
+    position: absolute;
+    pointer-events: none;
+    font-size: 30px;
+    animation: pop 0.8s ease forwards;
+}
+
+@keyframes pop {
+    0% { opacity: 1; transform: scale(0.5) translateY(0); }
+    100% { opacity: 0; transform: scale(1.5) translateY(-40px); }
+}
+
+.gloom {
+    animation: gloomFade 1s ease forwards;
+}
+
+@keyframes gloomFade {
+    0% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(30px); }
+}
